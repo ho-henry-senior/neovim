@@ -1,64 +1,65 @@
 # Neovim upstream review
 
-Reviewed 2026-09-25 against the repository's stated goal of staying close to
-stock Neovim while retaining plugins where the native feature is not yet good
-enough.
+Reviewed 2026-12-02 against the repository's goal of staying close to stock
+Neovim 0.12 while keeping plugins only where they still add value. The
+installed version is **Neovim 0.12.7**.
 
-## Version status
+## Recommendation
 
-- The latest stable upstream release is **0.12.5**, published 2026-08-23. The
-  installed executable is also `NVIM v0.12.5`, so no Neovim upgrade is needed.
-  Source: [upstream 0.12.5 release](https://github.com/neovim/neovim/releases/tag/v0.12.5).
-- The separate **nightly prerelease** is currently a 0.13 development build.
-  It should not be treated as the available stable version; upstream describes
-  the development branch as less predictable. Sources:
-  [upstream releases](https://github.com/neovim/neovim/releases) and
-  [upstream FAQ](https://github.com/neovim/neovim/wiki/FAQ#how-stable-is-the-development-pre-release-version).
+No config change is currently required specifically for 0.12.7. The config
+already uses the 0.12-era APIs and built-in package manager, and
+`:checkhealth vim.deprecated` reports no deprecated functions.
 
-## Recommended change
+One behavior is worth checking in normal use after the upgrade: Neovim 0.12.7
+now starts array-form LSP commands with the configured `root_dir` as their
+working directory when `cmd_cwd` is unset, falling back to Neovim's working
+directory. This affects the configured language servers, but the current
+workspace roots appear intentional; set `cmd_cwd` only if a server is observed
+to require the old editor-working-directory behavior. Source:
+[0.12.7 LSP working-directory change](https://github.com/neovim/neovim/commit/3bdab81b34c12a4d48e8ff0eb571208d437a99fb)
+and [implementation](https://github.com/neovim/neovim/blob/v0.12.7/runtime/lua/vim/lsp/client.lua#L483-L492).
 
-1. Replace `(vim.hl or vim.highlight).on_yank()` in
-   `lua/config/autocmds.lua` with `vim.hl.on_yank()`. `vim.highlight` was
-   renamed to `vim.hl` and is deprecated. Since this config explicitly targets
-   Neovim 0.12, its compatibility fallback is no longer useful. Source:
-   [upstream deprecation reference](https://neovim.io/doc/user/deprecated/#deprecated-0.11).
+## 0.12.7 changes relevant to this config
 
-No other use of an API deprecated or removed in 0.12 was found. In particular,
-the diagnostic jump configuration already uses the new `on_jump` form, and the
-configuration uses `vim.lsp.config()` / `vim.lsp.enable()` rather than the old
-`nvim-lspconfig` setup interface. Sources:
-[0.12 deprecations](https://neovim.io/doc/user/deprecated/#deprecated-0.12) and
-[0.12 news](https://neovim.io/doc/user/news-0.12/).
+- The `vim.secure` changes reject paths containing control characters. No
+  corresponding path or trust customization is present in this config; only
+  investigate if a project path is rejected. Sources:
+  [545d7166](https://github.com/neovim/neovim/commit/545d7166adb256ad6b20b014b93609dd74bebd31)
+  and
+  [ff84b4f7](https://github.com/neovim/neovim/commit/ff84b4f75fd3ee989cb1829703bb4bebc5789563).
+- Pull diagnostics now refresh in a case involving servers that support both
+  document and workspace diagnostics. This is not sufficient evidence to
+  remove the Roslyn-specific explicit diagnostic refresh or the global
+  incremental-sync workaround; retest either workaround against its original
+  failure before changing it. Source:
+  [44d91920](https://github.com/neovim/neovim/commit/44d9192008f3d761f88864a16548d8c9b746bc50).
 
-## Design review
+The full tagged [0.12.7 news](https://github.com/neovim/neovim/blob/v0.12.7/runtime/doc/news.txt)
+also includes changes accumulated since 0.11, not just changes introduced in
+0.12.7. Relevant 0.12 migration details include diagnostic API removals and
+LSP API changes
+([news: diagnostics and LSP](https://github.com/neovim/neovim/blob/v0.12.7/runtime/doc/news.txt#L25-L70)).
+This config already uses the new diagnostic configuration and LSP APIs.
 
-- Keep the local `vim.pack` layer. `vim.pack` is now a built-in 0.12 feature,
-  and the checked-in `nvim-pack-lock.json` follows upstream's reproducibility
-  guidance. The small wrapper adds lazy triggers rather than replacing package
-  management, which matches the README's design. Source:
-  [upstream `vim.pack` documentation](https://neovim.io/doc/user/pack/#vim.pack).
-- Keep Blink for now. Neovim 0.12 adds native automatic completion, richer LSP
-  completion, popup borders, and inline completion, but switching completion
-  engines would be a workflow/design choice rather than a required migration.
-  Source: [0.12 completion and option changes](https://neovim.io/doc/user/news-0.12/#news-features).
-- Keep the explicit LSP mappings. Neovim already provides transferable default
-  mappings such as `grn`, `gra`, and `gx`; the config's additional mappings are
-  actions not equivalently covered by those defaults (notably quickfix-backed
-  references and fix-all). This remains consistent with the README.
-- Retest the global `flags.allow_incremental_sync = false` workaround when the
-  quickfix rewrite bug can be reproduced in isolation. It reduces LSP sync
-  efficiency for every server, but there is not enough upstream evidence in
-  the release notes to declare it obsolete, so it should not be removed merely
-  because 0.12.5 is installed.
-- Native `:DiffTool` and `:Undotree` are useful new stock commands, but they do
-  not duplicate a configured plugin closely enough to justify removal. Source:
-  [0.12 plugin features](https://neovim.io/doc/user/news-0.12/#news-features).
+## Design choices
+
+- Keep the local `vim.pack` helper: Neovim's built-in package manager remains
+  the base, and the helper adds the lazy triggers needed by this config.
+- Keep Blink for now: native completion improvements make it reasonable to
+  reassess later, but switching completion engines is a workflow choice, not
+  an upgrade requirement.
+- Keep the explicit LSP mappings and Treesitter plugin: neither is made
+  redundant by this patch release.
+
+These choices align with Neovim's
+[charter](https://neovim.io/charter/) and
+[roadmap](https://neovim.io/roadmap/), which emphasize extensibility and
+first-class Lua while describing the 0.12 built-in UI improvements as
+optional and `ui2` as experimental.
 
 ## Verification
 
-- `just check` passes on Neovim 0.12.5 with the full configured plugin set.
+- `nvim --version` reports 0.12.7.
+- `just check` passes with the configured plugins.
 - `stylua --check .` passes.
-- `:checkhealth vim.deprecated` reports no deprecated functions detected. The
-  `vim.highlight` fallback is still worth removing because the deprecated name
-  is present as a dormant compatibility branch, which that runtime check does
-  not exercise.
+- `:checkhealth vim.deprecated` reports no deprecated functions detected.

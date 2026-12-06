@@ -77,6 +77,8 @@ map("n", "]q", function()
 end, { desc = "Next quickfix" })
 
 -- Terminal Mappings
+map("n", "<leader>aC", "<cmd>vert ter copilot<cr><cmd>startinsert<cr>", { desc = "Copilot CLI (vertical terminal)" })
+
 local function toggle_snacks_terminal()
 	local buf = vim.api.nvim_get_current_buf()
 	if vim.bo[buf].filetype == "snacks_terminal" or vim.b[buf].snacks_terminal ~= nil then

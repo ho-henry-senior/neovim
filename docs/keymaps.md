@@ -50,6 +50,7 @@ Canonical shortcut reference. Workflow notes live in [workflows.md](workflows.md
 | Normal | `<leader>aT` | Toggle Copilot for current buffer |
 | Normal | `<leader>as` | Copilot status |
 | Normal | `<leader>ac` | Open Copilot Chat |
+| Normal | `<leader>aC` | Open Copilot CLI in a vertical split |
 | Normal | `<leader>ap` | Toggle Copilot panel |
 | Normal / Visual | `<leader>aa` | Explain buffer or selection with Copilot Chat |
 | Insert | `<C-l>` | Accept Copilot suggestion |
@@ -71,11 +72,9 @@ Canonical shortcut reference. Workflow notes live in [workflows.md](workflows.md
 | Shortcut | Action |
 | --- | --- |
 | `<leader>cf` | Format buffer |
-| `<leader>ca` | LSP code actions |
 | `<leader>cl` | LSP fix all |
 | `<leader>qd` | All diagnostics to quickfix |
 | `<leader>qe` | Errors to quickfix |
-| `<leader>qr` | LSP references to quickfix |
 
 ## Files and Search
 
