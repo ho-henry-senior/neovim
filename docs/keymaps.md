@@ -50,6 +50,7 @@ Canonical shortcut reference. Workflow notes live in [workflows.md](workflows.md
 | Normal | `<leader>aT` | Toggle Copilot for current buffer |
 | Normal | `<leader>as` | Copilot status |
 | Normal | `<leader>ac` | Open Copilot Chat |
+| Normal | `<leader>aC` | Open Copilot CLI in a vertical split |
 | Normal | `<leader>ap` | Toggle Copilot panel |
 | Normal / Visual | `<leader>aa` | Explain buffer or selection with Copilot Chat |
 | Insert | `<C-l>` | Accept Copilot suggestion |
