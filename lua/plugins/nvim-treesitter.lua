@@ -11,6 +11,23 @@ return {
 			end
 
 			require("nvim-treesitter").setup({})
+			vim.api.nvim_create_autocmd("User", {
+				pattern = "TSUpdate",
+				callback = function()
+					require("nvim-treesitter.parsers").jinja = {
+						install_info = {
+							url = "https://github.com/bennypowers/tree-sitter-jinja-dialects",
+							queries = "queries",
+						},
+					}
+				end,
+			})
+			vim.treesitter.language.register("jinja", { "nunjucks" })
+			local jinja_highlights = vim.fn.stdpath("data") .. "/site/queries/jinja/highlights.scm"
+			if vim.fn.filereadable(jinja_highlights) == 1 then
+				-- The bundled legacy Jinja query inherits syntax for a different grammar.
+				vim.treesitter.query.set("jinja", "highlights", table.concat(vim.fn.readfile(jinja_highlights), "\n"))
+			end
 			require("nvim-treesitter").install({
 				"bash",
 				"css",
@@ -61,6 +78,10 @@ return {
 					end
 				end,
 			})
+
+			if not vim.tbl_contains(require("nvim-treesitter").get_installed(), "jinja") then
+				require("nvim-treesitter").install({ "jinja" })
+			end
 
 			local SKIP_FT = {
 				[""] = true,

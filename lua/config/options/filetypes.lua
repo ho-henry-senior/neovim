@@ -4,7 +4,7 @@ vim.filetype.add({
 	extension = {
 		env = "dotenv",
 		txt = "markdown",
-		njk = "html",
+		njk = "nunjucks",
 		mermaid = "mermaid",
 		mmd = "mermaid",
 	},
