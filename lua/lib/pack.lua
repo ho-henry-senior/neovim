@@ -17,6 +17,7 @@ local M = {}
 
 local loaded = {}
 local loading = {}
+local placeholder_commands = {}
 
 local function plugin_name(spec)
 	if spec.name then
@@ -177,11 +178,14 @@ end
 
 local function load_on_command(spec)
 	for _, name in ipairs(as_list(spec.cmd)) do
-		vim.api.nvim_create_user_command(name, function(args)
+		local placeholder = function(args)
 			pcall(vim.api.nvim_del_user_command, name)
+			placeholder_commands[name] = nil
 			M.load(spec)
 			run_command(name, args)
-		end, {
+		end
+		placeholder_commands[name] = placeholder
+		vim.api.nvim_create_user_command(name, placeholder, {
 			bang = true,
 			bar = true,
 			complete = "file",
@@ -243,8 +247,10 @@ local function delete_placeholder_command(command)
 	end
 
 	local name = command:match("^%s*(%S+)")
-	if name then
-		pcall(vim.api.nvim_del_user_command, name)
+	local active = name and vim.api.nvim_get_commands({ builtin = false })[name]
+	if active and active.callback == placeholder_commands[name] then
+		vim.api.nvim_del_user_command(name)
+		placeholder_commands[name] = nil
 	end
 end
 

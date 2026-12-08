@@ -179,6 +179,9 @@ lazy-check:
 		-c "doautocmd SessionLoadPost" \
 		-c "lua vim.print(package.loaded['conform'] ~= nil)" \
 		-c "quitall!"
+	assert_output "Copilot chat key opens chat" "COPILOT_CHAT_KEY_OK" \
+		-c "lua local ok, err = pcall(vim.fn.maparg('<leader>ac', 'n', false, true).callback); assert(ok, err); assert(require('CopilotChat').chat:visible()); print('COPILOT_CHAT_KEY_OK')" \
+		-c "quitall!"
 	echo "✓ Lazy-loading checks passed"
 
 fmt:
