@@ -179,6 +179,11 @@ lazy-check:
 		-c "doautocmd SessionLoadPost" \
 		-c "lua vim.print(package.loaded['conform'] ~= nil)" \
 		-c "quitall!"
+	assert_output "LogMessages appends message history" "MESSAGE_LOG_OK" \
+		-c "lua vim.cmd(\"echomsg 'MESSAGE_LOG_TEST'\")" \
+		-c "LogMessages" \
+		-c "lua local path = vim.fs.joinpath(vim.fn.stdpath('state'), 'messages.log'); local content = table.concat(vim.fn.readfile(path), '\\n'); assert(content:find('MESSAGE_LOG_TEST', 1, true)); print('MESSAGE_LOG_OK')" \
+		-c "quitall!"
 	assert_output "Copilot CLI key opens a vertical terminal" "COPILOT_CLI_KEY_OK" \
 		-c "lua local map = vim.fn.maparg('<leader>ac', 'n'); assert(map:match('vert ter copilot')); assert(vim.fn.maparg('<leader>aC', 'n') == ''); print('COPILOT_CLI_KEY_OK')" \
 		-c "quitall!"

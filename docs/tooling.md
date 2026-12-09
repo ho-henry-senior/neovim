@@ -97,6 +97,7 @@ return {
 
 ## Troubleshooting
 
+- **Save Neovim messages for later**: run `:LogMessages` to append the current `:messages` history to `stdpath("state")/messages.log`. Each snapshot includes a timestamp and can include earlier messages again; LSP diagnostics and some plugin notifications use separate channels.
 - **Missing `tree-sitter-cli`**: `.http`/`.rest` files may fail to highlight until the `kulala_http` parser has been built once.
 - **Missing Copilot auth**: AI mappings load, but suggestions and chat will not work.
 - **Missing `hunk`**: `:HunkDiff`, `:HunkShow`, and `<leader>gh` will notify instead of opening the review UI.
