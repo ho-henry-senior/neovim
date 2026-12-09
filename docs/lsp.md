@@ -19,6 +19,12 @@
 
 The per-server configs live under `lsp/`. Install commands are listed in [tooling.md](tooling.md).
 
+## Availability Checks
+
+- Opening a file whose enabled server executable is not in `PATH` shows a one-time warning per server per session.
+- `:LspDoctor` lists every enabled server as attached to the current buffer, available, or missing. Run it after Node/nvm upgrades.
+- Neovim itself warns when a server process crashes; `:checkhealth vim.lsp` shows details.
+
 ## Default LSP Mappings
 
 These are the extra mappings this config adds on top of Neovim's built-in LSP behaviour.

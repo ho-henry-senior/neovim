@@ -15,6 +15,7 @@ return {
 		cmd = "CopilotChat",
 		keys = {
 			{
+				mode = { "n", "v" },
 				lhs = "<leader>ac",
 				desc = "Copilot chat",
 				cmd = "CopilotChat",
