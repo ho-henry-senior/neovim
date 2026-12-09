@@ -179,11 +179,11 @@ lazy-check:
 		-c "doautocmd SessionLoadPost" \
 		-c "lua vim.print(package.loaded['conform'] ~= nil)" \
 		-c "quitall!"
-	assert_output "Copilot chat key opens chat" "COPILOT_CHAT_KEY_OK" \
-		-c "lua local ok, err = pcall(vim.fn.maparg('<leader>ac', 'n', false, true).callback); assert(ok, err); assert(require('CopilotChat').chat:visible()); print('COPILOT_CHAT_KEY_OK')" \
+	assert_output "Copilot CLI key opens a vertical terminal" "COPILOT_CLI_KEY_OK" \
+		-c "lua local map = vim.fn.maparg('<leader>ac', 'n'); assert(map:match('vert ter copilot')); assert(vim.fn.maparg('<leader>aC', 'n') == ''); print('COPILOT_CLI_KEY_OK')" \
 		-c "quitall!"
-	assert_output "Copilot chat opens from visual selection" "COPILOT_CHAT_VISUAL_OK" \
-		-c "lua vim.api.nvim_buf_set_lines(0, 0, -1, false, {'first line', 'second line'}); local source = vim.api.nvim_get_current_buf(); vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('Vj<leader>ac', true, false, true), 'xt', false); local chat = require('CopilotChat'); assert(chat.chat:visible()); local selection = require('CopilotChat.select').get(source); assert(selection and selection.content == 'first line\nsecond line'); print('COPILOT_CHAT_VISUAL_OK')" \
+	assert_output "Copilot explain key opens chat from visual selection" "COPILOT_CHAT_VISUAL_OK" \
+		-c "lua vim.api.nvim_buf_set_lines(0, 0, -1, false, {'first line', 'second line'}); local source = vim.api.nvim_get_current_buf(); vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('Vj<leader>aa', true, false, true), 'xt', false); local chat = require('CopilotChat'); assert(chat.chat:visible()); local selection = require('CopilotChat.select').get(source); assert(selection and selection.content == 'first line\nsecond line'); print('COPILOT_CHAT_VISUAL_OK')" \
 		-c "quitall!"
 	echo "✓ Lazy-loading checks passed"
 

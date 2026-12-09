@@ -15,12 +15,6 @@ return {
 		cmd = "CopilotChat",
 		keys = {
 			{
-				mode = { "n", "v" },
-				lhs = "<leader>ac",
-				desc = "Copilot chat",
-				cmd = "CopilotChat",
-			},
-			{
 				lhs = "<leader>aa",
 				desc = "Copilot explain buffer",
 				callback = function()
