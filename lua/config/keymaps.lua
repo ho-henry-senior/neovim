@@ -99,15 +99,6 @@ map("t", "<c-_>", toggle_snacks_terminal, { desc = "which_key_ignore" })
 
 -- ------------------------------------------------------------------------- }}}
 
--- Better paste
--- remap "p" in visual mode to delete the highlighted text without overwriting your yanked/copied text, and then paste the content from the unnamed register.
-map("x", "p", function()
-	return vim.v.register == '"' and '"_dP' or "p"
-end, { expr = true, noremap = true, silent = true, desc = "Paste without overwriting unnamed register" })
-
--- Copy whole file content to clipboard with C-c
-map("n", "<C-c>", ":%y+<CR>", opts)
-
 -- Visual -- Stay in visual mode after indenting
 map("v", "<", "<gv", opts)
 map("v", ">", ">gv", opts)
@@ -137,7 +128,7 @@ map("n", "<leader>fcr", function()
 end, { desc = "Copy relative path" })
 
 -- vim.pack keymaps
-map("n", "<leader>pu", "<cmd>lua vim.pack.update()<CR>")
+map("n", "<leader>pu", "<cmd>lua vim.pack.update()<CR>", { desc = "Update plugins" })
 map("n", "<leader>pd", function()
 	vim.ui.input({ prompt = "Plugin name to delete: " }, function(input)
 		if input and input ~= "" then

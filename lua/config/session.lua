@@ -12,10 +12,6 @@ local function get_session_file()
 	return session_dir .. session_name .. ".vim"
 end
 
-local function get_last_session_file()
-	return session_dir .. "last_session.vim"
-end
-
 local function get_stop_file()
 	return session_dir .. ".stop_saving"
 end
@@ -84,7 +80,6 @@ local function save_project_session()
 	end
 
 	vim.cmd("mksession! " .. vim.fn.fnameescape(get_session_file()))
-	vim.cmd("mksession! " .. vim.fn.fnameescape(get_last_session_file()))
 end
 
 local function clear_project_session()

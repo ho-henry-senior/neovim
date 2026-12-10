@@ -20,8 +20,13 @@ Canonical shortcut reference. Workflow notes live in [workflows.md](workflows.md
 | Normal / Terminal | `<C-/>` | Toggle floating terminal |
 | Visual | `<A-j>` / `<A-k>` | Move selected lines down / up |
 | Normal | `z0` | Fix spelling of word under cursor |
-| Visual | `p` | Paste without overwriting the unnamed register |
-| Normal | `<C-c>` | Copy entire file to system clipboard |
+
+Native commands worth knowing instead of mappings:
+
+| Mode | Command | Action |
+| --- | --- | --- |
+| Visual | `P` | Paste over the selection without overwriting the unnamed register |
+| Normal | `:%y+` | Copy the entire file to the system clipboard |
 
 ## Leader Groups
 
@@ -53,9 +58,11 @@ Canonical shortcut reference. Workflow notes live in [workflows.md](workflows.md
 | Normal | `<leader>ap` | Toggle Copilot panel |
 | Normal / Visual | `<leader>aa` | Explain buffer or selection with Copilot Chat |
 | Insert | `<C-l>` | Accept Copilot suggestion |
-| Insert | `<C-j>` / `<C-k>` | Next / previous Copilot suggestion |
-| Insert | `<C-h>` | Dismiss Copilot suggestion |
+| Insert | `<M-]>` / `<M-[>` | Next / previous Copilot suggestion |
+| Insert | `<C-]>` | Dismiss Copilot suggestion |
 | Copilot panel | `R` | Refresh suggestions |
+
+With the WezTerm config in [tooling.md](tooling.md), use Right Alt for the `<M-]>` / `<M-[>` Copilot keys; Left Alt composes characters.
 
 ## Buffers
 
