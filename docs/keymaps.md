@@ -57,12 +57,12 @@ Native commands worth knowing instead of mappings:
 | Normal | `<leader>ac` | Open Copilot CLI in a vertical split |
 | Normal | `<leader>ap` | Toggle Copilot panel |
 | Normal / Visual | `<leader>aa` | Explain buffer or selection with Copilot Chat |
-| Insert | `<M-l>` | Accept Copilot suggestion |
+| Insert | `<C-l>` | Accept Copilot suggestion |
 | Insert | `<M-]>` / `<M-[>` | Next / previous Copilot suggestion |
 | Insert | `<C-]>` | Dismiss Copilot suggestion |
 | Copilot panel | `R` | Refresh suggestions |
 
-With the WezTerm config in [tooling.md](tooling.md), use Right Alt for the `<M-…>` Copilot keys; Left Alt composes characters.
+With the WezTerm config in [tooling.md](tooling.md), use Right Alt for the `<M-]>` / `<M-[>` Copilot keys; Left Alt composes characters.
 
 ## Buffers
 

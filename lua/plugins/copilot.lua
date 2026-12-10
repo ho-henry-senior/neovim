@@ -16,10 +16,11 @@ return {
 			suggestion = {
 				enabled = true,
 				auto_trigger = true,
-				-- copilot.lua's defaults, spelled out. They avoid the native insert
-				-- keys <C-h> (backspace), <C-j> (newline), <C-k> (digraph) and <C-l>.
+				-- <C-l> has no default in insert mode, so it's free for accepting.
+				-- The rest are copilot.lua's defaults; they avoid the native insert
+				-- keys <C-h> (backspace), <C-j> (newline) and <C-k> (digraph).
 				keymap = {
-					accept = "<M-l>",
+					accept = "<C-l>",
 					next = "<M-]>",
 					prev = "<M-[>",
 					dismiss = "<C-]>",
