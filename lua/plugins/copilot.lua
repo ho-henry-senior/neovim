@@ -16,6 +16,14 @@ return {
 			suggestion = {
 				enabled = true,
 				auto_trigger = true,
+				-- copilot.lua's defaults, spelled out. They avoid the native insert
+				-- keys <C-h> (backspace), <C-j> (newline), <C-k> (digraph) and <C-l>.
+				keymap = {
+					accept = "<M-l>",
+					next = "<M-]>",
+					prev = "<M-[>",
+					dismiss = "<C-]>",
+				},
 			},
 			panel = {
 				enabled = true,
@@ -30,34 +38,6 @@ return {
 			"Copilot",
 		},
 		keys = {
-			{
-				mode = "i",
-				lhs = "<C-l>",
-				callback = function()
-					require("copilot.suggestion").accept()
-				end,
-			},
-			{
-				mode = "i",
-				lhs = "<C-j>",
-				callback = function()
-					require("copilot.suggestion").next()
-				end,
-			},
-			{
-				mode = "i",
-				lhs = "<C-k>",
-				callback = function()
-					require("copilot.suggestion").prev()
-				end,
-			},
-			{
-				mode = "i",
-				lhs = "<C-h>",
-				callback = function()
-					require("copilot.suggestion").dismiss()
-				end,
-			},
 			{
 				lhs = "<leader>aA",
 				desc = "Copilot authenticate",

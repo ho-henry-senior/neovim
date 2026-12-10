@@ -52,10 +52,12 @@ Canonical shortcut reference. Workflow notes live in [workflows.md](workflows.md
 | Normal | `<leader>ac` | Open Copilot CLI in a vertical split |
 | Normal | `<leader>ap` | Toggle Copilot panel |
 | Normal / Visual | `<leader>aa` | Explain buffer or selection with Copilot Chat |
-| Insert | `<C-l>` | Accept Copilot suggestion |
-| Insert | `<C-j>` / `<C-k>` | Next / previous Copilot suggestion |
-| Insert | `<C-h>` | Dismiss Copilot suggestion |
+| Insert | `<M-l>` | Accept Copilot suggestion |
+| Insert | `<M-]>` / `<M-[>` | Next / previous Copilot suggestion |
+| Insert | `<C-]>` | Dismiss Copilot suggestion |
 | Copilot panel | `R` | Refresh suggestions |
+
+With the WezTerm config in [tooling.md](tooling.md), use Right Alt for the `<M-…>` Copilot keys; Left Alt composes characters.
 
 ## Buffers
 
