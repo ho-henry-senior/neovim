@@ -128,7 +128,7 @@ map("n", "<leader>fcr", function()
 end, { desc = "Copy relative path" })
 
 -- vim.pack keymaps
-map("n", "<leader>pu", "<cmd>lua vim.pack.update()<CR>")
+map("n", "<leader>pu", "<cmd>lua vim.pack.update()<CR>", { desc = "Update plugins" })
 map("n", "<leader>pd", function()
 	vim.ui.input({ prompt = "Plugin name to delete: " }, function(input)
 		if input and input ~= "" then
