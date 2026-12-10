@@ -20,8 +20,13 @@ Canonical shortcut reference. Workflow notes live in [workflows.md](workflows.md
 | Normal / Terminal | `<C-/>` | Toggle floating terminal |
 | Visual | `<A-j>` / `<A-k>` | Move selected lines down / up |
 | Normal | `z0` | Fix spelling of word under cursor |
-| Visual | `p` | Paste without overwriting the unnamed register |
-| Normal | `<C-c>` | Copy entire file to system clipboard |
+
+Native commands worth knowing instead of mappings:
+
+| Mode | Command | Action |
+| --- | --- | --- |
+| Visual | `P` | Paste over the selection without overwriting the unnamed register |
+| Normal | `:%y+` | Copy the entire file to the system clipboard |
 
 ## Leader Groups
 
