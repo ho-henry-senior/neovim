@@ -115,7 +115,13 @@ return {
 				if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
 					return
 				end
-				if vim.api.nvim_buf_get_name(bufnr):match("/node_modules/") then
+				local bufname = vim.api.nvim_buf_get_name(bufnr)
+				if bufname:match("/node_modules/") then
+					return
+				end
+				-- .txt files open as Markdown for rendering and spell checking, but
+				-- they are plain notes: don't let prettier rewrite them on save.
+				if bufname:match("%.txt$") then
 					return
 				end
 				return { timeout_ms = 500, lsp_format = "fallback" }
