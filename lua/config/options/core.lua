@@ -40,7 +40,6 @@ opt.updatetime = 500
 opt.timeoutlen = vim.g.vscode and 1000 or 300 -- Lower than default (1000) to quickly trigger which-key
 opt.ttimeoutlen = 0 -- Key code timeout
 opt.path:append("**") -- include subdirectories in search
-opt.selection = "exclusive" -- Selection behavior
 opt.mouse = "a" -- Enable mouse support
 opt.clipboard = vim.env.SSH_TTY and "" or "unnamedplus" -- Sync with system clipboard
 opt.confirm = true -- Confirm to save changes before exiting modified buffer
