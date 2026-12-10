@@ -7,6 +7,7 @@ vim.filetype.add({
 		njk = "nunjucks",
 		mermaid = "mermaid",
 		mmd = "mermaid",
+		rest = "http", -- Neovim has no .rest detection; Kulala loads on ft=http
 	},
 	filename = {
 		[".env"] = "dotenv",
