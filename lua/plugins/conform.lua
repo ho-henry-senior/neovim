@@ -20,6 +20,13 @@ if csharpier == "" then
 	csharpier = vim.fn.expand("~/.dotnet/tools/csharpier")
 end
 
+-- Only point csharpier at Homebrew's dotnet when it exists, so other machines
+-- fall back to their own DOTNET_ROOT instead of a path that isn't there.
+local homebrew_dotnet = "/opt/homebrew/opt/dotnet/libexec"
+local csharpier_env = vim.fn.isdirectory(homebrew_dotnet) == 1
+		and { DOTNET_ROOT = homebrew_dotnet, DOTNET_ROOT_ARM64 = homebrew_dotnet }
+	or nil
+
 return {
 	{
 		src = "https://github.com/stevearc/conform.nvim",
@@ -52,10 +59,7 @@ return {
 				csharpier = {
 					command = csharpier,
 					args = { "format", "--stdin-path", "$FILENAME", "--write-stdout" },
-					env = {
-						DOTNET_ROOT = "/opt/homebrew/opt/dotnet/libexec",
-						DOTNET_ROOT_ARM64 = "/opt/homebrew/opt/dotnet/libexec",
-					},
+					env = csharpier_env,
 					stdin = true,
 				},
 				prettier = {
