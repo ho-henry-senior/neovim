@@ -53,7 +53,6 @@ export PATH="$HOME/.dotnet/tools:$PATH"
 - `lazygit`
 - `hunk` — review-first terminal diff viewer (`brew install modem-dev/tap/hunk`)
 - `terraform-ls`
-- `harper-ls` — prose and spell checking in Markdown and text buffers
 - `terraform`
 - `dotnet` — C# LSP and C# formatting support. `lsp/roslyn_ls.lua` sets `DOTNET_ROOT` and `DOTNET_ROOT_ARM64` to the Homebrew path (`/opt/homebrew/opt/dotnet/libexec`) so `roslyn-language-server` can locate the runtime when installed via Homebrew.
 

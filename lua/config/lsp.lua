@@ -104,7 +104,6 @@ local enabled_servers = {
 	"bash_ls", -- Bash
 	"roslyn_ls", -- C# / .NET
 	"css_ls", -- CSS
-	"harper_ls", -- Spell checking
 	"html_ls", -- HTML
 	"json_ls", -- JSON
 	"lua_ls", -- Lua

@@ -93,7 +93,6 @@ doctor:
 	check_tool hunk optional
 	check_tool terraform-ls optional
 	check_tool terraform optional
-	check_tool harper-ls optional
 	check_tool dotnet optional
 	check_tool vscode-eslint-language-server optional
 
