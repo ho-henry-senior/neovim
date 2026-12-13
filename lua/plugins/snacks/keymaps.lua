@@ -196,6 +196,14 @@ local keymaps = {
 		mode = { "n" },
 	},
 	{
+		"<C-/>",
+		function(Snacks)
+			Snacks.terminal()
+		end,
+		desc = "Toggle floating terminal",
+	},
+	{
+		-- Terminals that don't report <C-/> separately send <C-_> instead.
 		"<c-_>",
 		function(Snacks)
 			Snacks.terminal()

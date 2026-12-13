@@ -18,6 +18,7 @@ local M = {}
 local loaded = {}
 local loading = {}
 local placeholder_commands = {}
+local restore_placeholders -- defined after the command helpers below
 
 local function plugin_name(spec)
 	if spec.name then
@@ -103,6 +104,9 @@ function M.load(spec)
 	if ok then
 		loaded[name] = true
 	else
+		-- Triggers remove their placeholder command before loading. Put it back
+		-- so the command still exists (and can be retried) after a failed load.
+		restore_placeholders(spec)
 		error(err, 0)
 	end
 end
@@ -176,22 +180,35 @@ local function run_command(name, args)
 	))
 end
 
+local function register_placeholder(spec, name)
+	local placeholder = function(args)
+		pcall(vim.api.nvim_del_user_command, name)
+		placeholder_commands[name] = nil
+		M.load(spec)
+		run_command(name, args)
+	end
+	placeholder_commands[name] = placeholder
+	vim.api.nvim_create_user_command(name, placeholder, {
+		bang = true,
+		bar = true,
+		complete = "file",
+		nargs = "*",
+		range = true,
+	})
+end
+
 local function load_on_command(spec)
 	for _, name in ipairs(as_list(spec.cmd)) do
-		local placeholder = function(args)
-			pcall(vim.api.nvim_del_user_command, name)
-			placeholder_commands[name] = nil
-			M.load(spec)
-			run_command(name, args)
+		register_placeholder(spec, name)
+	end
+end
+
+restore_placeholders = function(spec)
+	local commands = vim.api.nvim_get_commands({ builtin = false })
+	for _, name in ipairs(as_list(spec.cmd)) do
+		if not commands[name] then
+			register_placeholder(spec, name)
 		end
-		placeholder_commands[name] = placeholder
-		vim.api.nvim_create_user_command(name, placeholder, {
-			bang = true,
-			bar = true,
-			complete = "file",
-			nargs = "*",
-			range = true,
-		})
 	end
 end
 

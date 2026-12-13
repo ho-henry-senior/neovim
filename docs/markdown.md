@@ -12,7 +12,7 @@ Markdown and other text-like buffers automatically:
 
 Related filetype behaviour:
 
-- `.txt` files are treated as Markdown
+- `.txt` files are treated as Markdown, but are not formatted on save (use `<leader>cf` to format one on purpose)
 - `gitcommit` buffers get the same writing defaults
 
 ## Editing Behaviour
