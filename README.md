@@ -1,6 +1,6 @@
 # Neovim Configuration
 
-A personal Neovim setup built around stock Neovim 0.12, `vim.pack`, native LSP, and a small set of focused plugins. 
+A personal Neovim setup built around stock Neovim 0.13, `vim.pack`, native LSP, and a small set of focused plugins. 
 
 ## Install
 
