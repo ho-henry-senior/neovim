@@ -28,6 +28,10 @@ Native commands worth knowing instead of mappings:
 | Visual | `P` | Paste over the selection without overwriting the unnamed register |
 | Normal | `:%y+` | Copy the entire file to the system clipboard |
 
+## Multi-cursor
+
+The native `<C-l>` multi-cursor key is mapped to `<C-q>` to avoid a conflict with the `move to left split` mapping.
+
 ## Leader Groups
 
 | Prefix | Group |
