@@ -66,13 +66,13 @@ end
 local function local_mermaid_script()
 	for _, path in ipairs(vim.api.nvim_get_runtime_file("app/_static/mermaid.min.js", false)) do
 		if path:match("markdown%-preview%.nvim") then
-			return vim.uri_from_fname(path)
+			return vim.uri.from_fname(path)
 		end
 	end
 
 	local pack_path = vim.fn.stdpath("data") .. "/site/pack/core/opt/markdown-preview.nvim/app/_static/mermaid.min.js"
 	if vim.uv.fs_stat(pack_path) then
-		return vim.uri_from_fname(pack_path)
+		return vim.uri.from_fname(pack_path)
 	end
 end
 

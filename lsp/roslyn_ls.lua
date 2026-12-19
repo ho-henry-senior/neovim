@@ -7,13 +7,13 @@ end
 
 local function open_solution(client, target)
 	client:notify("solution/open", {
-		solution = vim.uri_from_fname(target),
+		solution = vim.uri.from_fname(target),
 	})
 end
 
 local function open_projects(client, project_files)
 	client:notify("project/open", {
-		projects = vim.tbl_map(vim.uri_from_fname, project_files),
+		projects = vim.tbl_map(vim.uri.from_fname, project_files),
 	})
 end
 
@@ -48,12 +48,12 @@ local function handlers()
 	}
 end
 
----@type vim.lsp.Config
 local roslyn_ls = vim.fn.exepath("roslyn-language-server")
 if roslyn_ls == "" then
 	roslyn_ls = vim.fn.expand("~/.dotnet/tools/roslyn-language-server")
 end
 
+---@type vim.lsp.Config
 return {
 	name = "roslyn_ls",
 	cmd = { roslyn_ls, "--stdio" },
@@ -80,6 +80,10 @@ return {
 	end,
 	on_init = function(client)
 		local root_dir = client.config.root_dir
+		if not root_dir then
+			return
+		end
+
 		local projects = {}
 
 		for entry, type in vim.fs.dir(root_dir) do

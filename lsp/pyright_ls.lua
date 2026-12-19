@@ -7,9 +7,10 @@ local function set_python_path(path)
 	})
 	for _, client in ipairs(clients) do
 		if client.settings then
-			client.settings.python = vim.tbl_deep_extend("force", client.settings.python, { pythonPath = path })
+			client.settings = vim.tbl_deep_extend("force", client.settings, { python = { pythonPath = path } })
 		else
-			client.config.settings = vim.tbl_deep_extend("force", client.config.settings, { python = { pythonPath = path } })
+			client.config.settings =
+				vim.tbl_deep_extend("force", client.config.settings or {}, { python = { pythonPath = path } })
 		end
 		client:notify("workspace/didChangeConfiguration", { settings = nil })
 	end
@@ -33,12 +34,14 @@ return {
 		vim.api.nvim_buf_create_user_command(bufnr, "LspPyrightOrganizeImports", function()
 			client:exec_cmd({
 				command = "pyright.organizeimports",
-				arguments = { vim.uri_from_bufnr(bufnr) },
+				arguments = { vim.uri.from_buf(bufnr) },
 			})
 		end, {
 			desc = "Organize Imports",
 		})
-		vim.api.nvim_buf_create_user_command(bufnr, "LspPyrightSetPythonPath", set_python_path, {
+		vim.api.nvim_buf_create_user_command(bufnr, "LspPyrightSetPythonPath", function(args)
+			set_python_path(args.args)
+		end, {
 			desc = "Reconfigure pyright with the provided python path",
 			nargs = 1,
 			complete = "file",
