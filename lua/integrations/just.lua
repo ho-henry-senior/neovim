@@ -291,9 +291,11 @@ function M.pick()
 				return
 			end
 			local name = recipe.namepath or recipe.name
-			if #(recipe.parameters or {}) > 0 then
-				vim.notify("Just: run parameterized recipes with :Just " .. name .. " <args>", vim.log.levels.INFO)
-				return
+			for _, parameter in ipairs(recipe.parameters or {}) do
+				if parameter.kind ~= "star" and (parameter.default == nil or parameter.default == vim.NIL) then
+					vim.notify("Just: run parameterized recipes with :Just " .. name .. " <args>", vim.log.levels.INFO)
+					return
+				end
 			end
 			start(name, {}, recipe_cwd(metadata, cwd))
 		end)
