@@ -16,6 +16,7 @@ add("plugins.render-markdown")
 add("plugins.markdown-preview")
 add("plugins.copilot")
 add("plugins.copilot-chat")
+add("plugins.99")
 add("plugins.grug-far")
 add("plugins.kulala")
 

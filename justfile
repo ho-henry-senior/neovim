@@ -186,6 +186,15 @@ lazy-check:
 	assert_output "Copilot CLI key opens a vertical terminal" "COPILOT_CLI_KEY_OK" \
 		-c "lua local map = vim.fn.maparg('<leader>ac', 'n'); assert(map:match('vert ter copilot')); assert(vim.fn.maparg('<leader>aC', 'n') == ''); print('COPILOT_CLI_KEY_OK')" \
 		-c "quitall!"
+	assert_output "99 stays unloaded until requested" "99_LAZY_OK" \
+		-c "lua assert(package.loaded['99'] == nil); assert(vim.fn.maparg('<leader>9v', 'v') ~= ''); print('99_LAZY_OK')" \
+		-c "quitall!"
+	assert_output "99 loads the Copilot provider with unattended permissions" "99_PROVIDER_OK" \
+		-c "lua local spec = require('plugins.99')[1]; require('lib.pack').load(spec); local p = require('99').get_provider(); assert(p == require('99').Providers.CopilotProvider); assert(require('99').get_model() == 'auto'); local cmd = p:_build_command('test prompt', {model = 'auto', tmp_file = '/tmp/99-test/result'}); assert(vim.deep_equal(cmd, {'env', 'COPILOT_HOME=' .. vim.fs.joinpath(vim.fn.stdpath('state'), '99-copilot'), 'copilot', '--sync-session=off', '--model', 'auto', '--allow-all-tools', '--add-dir', '/tmp/99-test', '--prompt', 'test prompt'})); print('99_PROVIDER_OK')" \
+		-c "quitall!"
+	assert_output "99 provider retrieves the response file" "99_RESPONSE_OK" \
+		-c "lua require('lib.pack').load(require('plugins.99')[1]); local p = require('99').get_provider(); local path = vim.fn.tempname(); local logger = {set_area = function(self) return self end, debug = function() end, fatal = function() end}; local context = {model = 'auto', tmp_file = path, logger = logger, is_cancelled = function() return false end, _set_process = function(self, proc) self.proc = proc end}; local result; vim.system = function(cmd, opts, callback) assert(cmd[1] == 'env' and cmd[3] == 'copilot'); vim.schedule(function() vim.fn.writefile({'replacement'}, path); callback({code = 0}) end); return {kill = function() end} end; p:make_request('test', context, {on_start = function() end, on_stdout = function() end, on_stderr = function() end, on_complete = function(status, text) result = {status, text} end}); assert(vim.wait(1000, function() return result ~= nil end)); assert(vim.deep_equal(result, {'success', 'replacement'})); assert(context.proc); vim.fn.delete(path); print('99_RESPONSE_OK')" \
+		-c "quitall!"
 	assert_output "Copilot explain key opens chat from visual selection" "COPILOT_CHAT_VISUAL_OK" \
 		-c "lua vim.api.nvim_buf_set_lines(0, 0, -1, false, {'first line', 'second line'}); local source = vim.api.nvim_get_current_buf(); vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('Vj<leader>aa', true, false, true), 'xt', false); local chat = require('CopilotChat'); assert(chat.chat:visible()); local selection = require('CopilotChat.select').get(source); assert(selection and selection.content == 'first line\nsecond line'); print('COPILOT_CHAT_VISUAL_OK')" \
 		-c "quitall!"
