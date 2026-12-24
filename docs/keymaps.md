@@ -68,6 +68,18 @@ The native `<C-l>` multi-cursor key is mapped to `<C-q>` to avoid a conflict wit
 
 With the WezTerm config in [tooling.md](tooling.md), use Right Alt for the `<M-]>` / `<M-[>` Copilot keys; Left Alt composes characters.
 
+## 99
+
+99 uses the Copilot CLI with tool approvals enabled. It can edit files and run commands without asking. Submit a prompt with `:w`.
+
+| Mode | Shortcut | Action |
+| --- | --- | --- |
+| Visual | `<leader>9v` | Edit selection |
+| Normal | `<leader>9s` | Search project |
+| Normal | `<leader>9c` | Implement change |
+| Normal | `<leader>9o` | Open previous request |
+| Normal | `<leader>9x` | Stop requests |
+
 ## Buffers
 
 | Shortcut | Action |

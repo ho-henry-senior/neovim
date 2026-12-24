@@ -30,6 +30,7 @@ Current startup notes:
 
 ## AI
 
+- **[99](https://github.com/ThePrimeagen/99)** — selection editing and agentic project workflows using a custom Copilot CLI provider. The pinned version uses `--allow-all-tools`, so Copilot can edit files and run commands without confirmation; path and organization restrictions still apply. Install and authenticate the Copilot CLI separately with `copilot login`. 99 uses `stdpath("state")/99-copilot` as a separate Copilot home and disables session sync, keeping its locally saved sessions out of the usual history. Personal Copilot settings, instructions, and plugins in the usual home are not inherited; separate authentication may be required.
 - **[copilot.lua](https://github.com/zbirenbaum/copilot.lua)** — inline GitHub Copilot suggestions in insert mode.
 - **[CopilotChat.nvim](https://github.com/CopilotC-Nvim/CopilotChat.nvim)** — chat and explain-this-code workflows on top of Copilot.
 - **[plenary.nvim](https://github.com/nvim-lua/plenary.nvim)** — utility library required by CopilotChat.

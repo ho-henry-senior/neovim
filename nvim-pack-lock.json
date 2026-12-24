@@ -1,5 +1,10 @@
 {
   "plugins": {
+    "99": {
+      "rev": "c17422457027c913c76c75a921fca1e623d2678e",
+      "src": "https://github.com/ThePrimeagen/99",
+      "version": "'c17422457027c913c76c75a921fca1e623d2678e'"
+    },
     "CopilotChat.nvim": {
       "rev": "f5171b9575279995205fde6a6c06c2632bb0b9d9",
       "src": "https://github.com/CopilotC-Nvim/CopilotChat.nvim"
