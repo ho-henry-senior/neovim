@@ -78,7 +78,7 @@ doctor:
 	check_tool vscode-css-language-server
 	check_tool vscode-html-language-server
 	check_tool vscode-json-language-server
-	check_tool typescript-language-server
+	check_tool tsc
 	check_tool yaml-language-server
 	check_tool pyright-langserver
 	check_tool ruff
@@ -188,6 +188,9 @@ lazy-check:
 		-c "quitall!"
 	assert_output "Copilot explain key opens chat from visual selection" "COPILOT_CHAT_VISUAL_OK" \
 		-c "lua vim.api.nvim_buf_set_lines(0, 0, -1, false, {'first line', 'second line'}); local source = vim.api.nvim_get_current_buf(); vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('Vj<leader>aa', true, false, true), 'xt', false); local chat = require('CopilotChat'); assert(chat.chat:visible()); local selection = require('CopilotChat.select').get(source); assert(selection and selection.content == 'first line\nsecond line'); print('COPILOT_CHAT_VISUAL_OK')" \
+		-c "quitall!"
+	assert_output "TypeScript server resolves JavaScript navigation" "TS_LSP_OK" \
+		-c "lua vim.api.nvim_buf_set_name(0, vim.fn.getcwd() .. '/ts-lsp-check.js'); vim.api.nvim_buf_set_lines(0, 0, -1, false, {'const target = 42;', 'console.log(target);'}); vim.bo.filetype = 'javascript'; assert(vim.wait(5000, function() return #vim.lsp.get_clients({bufnr = 0, name = 'ts_ls'}) > 0 end)); local client = vim.lsp.get_clients({bufnr = 0, name = 'ts_ls'})[1]; local params = {textDocument = vim.lsp.util.make_text_document_params(), position = {line = 1, character = 13}}; local definition = client:request_sync('textDocument/definition', params, 5000, 0); assert(definition and definition.result and #definition.result > 0); params.context = {includeDeclaration = true}; local refs = client:request_sync('textDocument/references', params, 5000, 0); assert(refs and refs.result and #refs.result == 2); print('TS_LSP_OK')" \
 		-c "quitall!"
 	echo "✓ Lazy-loading checks passed"
 

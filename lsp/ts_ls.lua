@@ -1,9 +1,9 @@
---Install with npm i -g typescript-language-server typescript
+-- Install with npm i -g typescript@^7
 
 local ROOT_MARKERS = { "tsconfig.json", "jsconfig.json", "package.json", ".git" }
 
 return {
-	cmd = { "typescript-language-server", "--stdio" },
+	cmd = { "tsc", "--lsp", "--stdio" },
 	filetypes = {
 		"javascript",
 		"javascriptreact",

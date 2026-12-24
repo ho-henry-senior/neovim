@@ -19,8 +19,7 @@
 
 - `bash-language-server`
 - `vscode-langservers-extracted` — provides CSS, HTML, and JSON LSP servers
-- `typescript`
-- `typescript-language-server`
+- `typescript` version 7 or later — provides the native TypeScript / JavaScript language server
 - `yaml-language-server`
 - `pyright`
 - `prettier` — formats JS, TS, JSON, CSS, HTML, Markdown, YAML
@@ -29,8 +28,7 @@
 npm install -g \
   bash-language-server \
   vscode-langservers-extracted \
-  typescript \
-  typescript-language-server \
+  'typescript@^7' \
   yaml-language-server \
   pyright \
   prettier

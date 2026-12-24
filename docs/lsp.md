@@ -13,11 +13,12 @@
 - Pyright for Python type checking and navigation
 - Ruff for Python linting, fixes, import sorting, and formatting
 - Terraform
-- TypeScript / JavaScript
+- TypeScript / JavaScript via TypeScript 7's native language server
 - ESLint for JS / TS linting and fix-all support
 - YAML
 
 The per-server configs live under `lsp/`. Install commands are listed in [tooling.md](tooling.md).
+The TypeScript server runs `tsc --lsp --stdio` and requires TypeScript 7 on Neovim's `PATH`.
 
 ## Availability Checks
 
