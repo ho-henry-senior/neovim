@@ -5,7 +5,6 @@
 - Bash
 - C# / .NET via Roslyn
 - CSS / SCSS / LESS
-- Harper for prose, spell, and style checks
 - HTML
 - JSON / JSONC
 - Lua
