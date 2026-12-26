@@ -6,9 +6,12 @@ A personal Neovim setup built around stock Neovim 0.13, `vim.pack`, native LSP, 
 
 1. Clone this repo to `~/.config/nvim`.
 2. Install required tools from [docs/tooling.md](docs/tooling.md).
-3. Start Neovim. Run `<leader>pu` to install plugins.
+3. Start Neovim; plugins are installed automatically.
 4. Run `just check` to check everything loaded correctly.
 5. Authenticate Copilot with `<leader>aA` if you use it.
+
+To update plugins, run `:packupdate`, review the changes, and use `:write` to
+confirm or `:quit` to discard them.
 
 ## Start Here
 

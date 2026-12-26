@@ -68,7 +68,7 @@ return {
 				desc = "Handle nvim-treesitter updates",
 				group = augroup("treesitter_pack_changed_update_handler"),
 				callback = function(event)
-					if event.data.kind == "update" then
+					if event.data.kind == "update" and event.data.spec.name == "nvim-treesitter" then
 						local ok = pcall(vim.cmd, "TSUpdate")
 						if ok then
 							vim.notify("TSUpdate completed successfully!", vim.log.levels.INFO)

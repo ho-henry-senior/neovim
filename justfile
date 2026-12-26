@@ -166,6 +166,9 @@ lazy-check:
 	assert_output "gitsigns setup is active on empty startup" "true" \
 		-c "lua vim.print(require('gitsigns.config').config.current_line_blame)" \
 		-c "quitall!"
+	assert_output "parser updates run only for nvim-treesitter updates" "TREESITTER_PACK_UPDATE_OK" \
+		-c "lua local count = 0; vim.api.nvim_create_user_command('TSUpdate', function() count = count + 1 end, {force = true}); local function emit(kind, name) vim.api.nvim_exec_autocmds('PackChanged', {data = {kind = kind, spec = {name = name}}}) end; emit('update', 'snacks.nvim'); emit('install', 'nvim-treesitter'); assert(count == 0); emit('update', 'nvim-treesitter'); assert(count == 1); print('TREESITTER_PACK_UPDATE_OK')" \
+		-c "quitall!"
 	assert_output "opening a Lua file loads conform" "true" \
 		"$LUA_FILE" \
 		-c "lua vim.print(package.loaded['conform'] ~= nil)" \

@@ -4,7 +4,7 @@
 
 ### Homebrew
 
-- `neovim` `>= 0.12`
+- `neovim` `>= 0.13`
 - `ripgrep`
 - `fd`
 - `tree-sitter-cli` — builds the Kulala HTTP parser for `.http` and `.rest` files
