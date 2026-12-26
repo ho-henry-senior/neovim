@@ -9,7 +9,7 @@ function M.set_items(title, items, opts)
 		return false
 	end
 
-	vim.fn.setqflist({}, "r", {
+	vim.fn.setqflist({}, " ", {
 		title = title,
 		items = items,
 	})
@@ -19,6 +19,15 @@ function M.set_items(title, items, opts)
 	end
 
 	return true
+end
+
+function M.title_new_list(title, action, ...)
+	local previous_id = vim.fn.getqflist({ id = 0 }).id
+	action(...)
+	local id = vim.fn.getqflist({ id = 0 }).id
+	if id ~= 0 and id ~= previous_id then
+		vim.fn.setqflist({}, "a", { id = id, title = title })
+	end
 end
 
 return M

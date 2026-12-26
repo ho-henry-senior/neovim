@@ -84,11 +84,11 @@ map("n", "]w", diagnostic_goto(true, "WARN"), { desc = "Next Warning" })
 map("n", "[w", diagnostic_goto(false, "WARN"), { desc = "Prev Warning" })
 
 map("n", "<leader>qd", function()
-	vim.diagnostic.setqflist({ open = true })
+	vim.diagnostic.setqflist({ open = true, title = "Diagnostics: all" })
 end, { desc = "All diagnostics → quickfix" })
 
 map("n", "<leader>qe", function()
-	vim.diagnostic.setqflist({ open = true, severity = vim.diagnostic.severity.ERROR })
+	vim.diagnostic.setqflist({ open = true, severity = vim.diagnostic.severity.ERROR, title = "Diagnostics: errors" })
 end, { desc = "Errors → quickfix" })
 
 map("n", "<leader>uv", function()

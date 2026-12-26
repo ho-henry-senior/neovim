@@ -8,9 +8,25 @@ return {
 				name = "plenary.nvim",
 			},
 		},
-		opts = {
-			model = "auto",
-		},
+		opts = function()
+			local mappings = require("CopilotChat.config.mappings")
+			local quickfix = require("lib.quickfix")
+			return {
+				model = "auto",
+				mappings = {
+					quickfix_diffs = {
+						callback = function(...)
+							quickfix.title_new_list("Copilot Chat: diffs", mappings.quickfix_diffs.callback, ...)
+						end,
+					},
+					quickfix_answers = {
+						callback = function(...)
+							quickfix.title_new_list("Copilot Chat: answers", mappings.quickfix_answers.callback, ...)
+						end,
+					},
+				},
+			}
+		end,
 		module = "CopilotChat",
 		cmd = "CopilotChat",
 		keys = {

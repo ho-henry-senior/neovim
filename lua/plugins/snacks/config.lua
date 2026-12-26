@@ -1,5 +1,13 @@
 local M = {}
 
+local function quickfix_action(action)
+	return function(picker)
+		local query = vim.trim(picker.input:get())
+		local title = "Snacks: " .. picker.title .. (query ~= "" and " — " .. query or "")
+		require("lib.quickfix").title_new_list(title, require("snacks.picker.actions")[action], picker)
+	end
+end
+
 -- Core Snacks feature policy lives here: which modules are enabled, which are
 -- intentionally disabled, and the heavier picker/explorer defaults that shape
 -- the overall workflow.
@@ -47,6 +55,10 @@ M.options = {
 	words = { enabled = true }, -- Provides enhanced navigation for jumping between occurrences of the word under the cursor, with support for counting and direction.
 	zen = { enabled = false }, -- Disable focus modes unless they prove useful enough to keep.
 	picker = {
+		actions = {
+			qflist = quickfix_action("qflist"),
+			qflist_all = quickfix_action("qflist_all"),
+		},
 		sources = {
 			files = {
 				hidden = true,

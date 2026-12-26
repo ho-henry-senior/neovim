@@ -218,4 +218,7 @@ fmt-check:
 	@stylua --check .
 	@echo "✓ Formatting valid!"
 
-validate: check lazy-check fmt-check
+quickfix-check:
+	nvim --headless --cmd "set shadafile=NONE" -c "luafile tests/quickfix.lua"
+
+validate: check lazy-check quickfix-check fmt-check

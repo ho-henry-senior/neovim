@@ -22,7 +22,12 @@ Formatting is handled by Conform, with LSP formatting as a fallback. Diagnostics
 
 ## Quickfix
 
-The quickfix list is populated from diagnostics, LSP references, git diffs, git hunks, picker results, Grug-far results, and CopilotChat output. Navigate with `]q` / `[q`; at the beginning or end of the list, these mappings notify instead of showing the raw quickfix boundary error.
+The quickfix list is populated from diagnostics, LSP references, git diffs, git hunks, picker results, Grug-far results, and CopilotChat output. Lists have descriptive titles where supported; diagnostic lists are refreshed separately for all diagnostics and errors. Navigate with `]q` / `[q`; at the beginning or end of the list, these mappings notify instead of showing the raw quickfix boundary error.
+
+To send search results to quickfix:
+
+- In a Snacks search picker (`<leader>sg`, `<leader>sw`, or `<leader>sb`), press `<C-q>`. Use `<Tab>` to select specific results first; otherwise, all results are sent.
+- In Grug-far (`<leader>sr`), press `<localleader>q` (`<Space>q`) in normal mode. Deleted result lines are excluded; the action is unavailable for multiline replacement.
 
 Use `:cope` or `:copen` to open the quickfix window. Close it with `:cclose`, or with `:q` from inside the quickfix window.
 
