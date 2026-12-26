@@ -1,3 +1,5 @@
+require("vim._core.ui2").enable({ enable = true })
+
 local M = {}
 
 local capture_var = "_nvim_config_message_log"
