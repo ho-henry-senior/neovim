@@ -30,7 +30,18 @@ Native commands worth knowing instead of mappings:
 
 ## Multi-cursor
 
-The native `<C-l>` multi-cursor key is mapped to `<C-q>` to avoid a conflict with the `move to left split` mapping.
+| Mode | Shortcut | Action |
+| --- | --- | --- |
+| Normal | `Q` | Toggle a cursor at the current position |
+| Normal / Visual | `zq{motion}` | Add cursors at repeated motion targets; Visual mode limits them to the selection |
+| Visual | `Q` | Add a cursor on each selected line |
+| Normal | `q=` | Toggle follow mode for cursor-relative motions |
+| Normal | `<C-q>` | Clear cursors in the current buffer |
+| Normal | `gQ` | Restore the previous cursors |
+
+`<C-q>` clears cursors because native `<C-l>` is mapped to move to the right
+split. In Neovim 0.13, `Q` no longer replays the last recorded macro; use
+`@{register}` or `@@` for macros. See `:help multicursor` for details.
 
 ## Leader Groups
 
