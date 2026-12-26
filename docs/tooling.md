@@ -49,7 +49,6 @@ export PATH="$HOME/.dotnet/tools:$PATH"
 ### Homebrew
 
 - `lazygit`
-- `hunk` — review-first terminal diff viewer (`brew install modem-dev/tap/hunk`)
 - `terraform-ls`
 - `terraform`
 - `dotnet` — C# LSP and C# formatting support. `lsp/roslyn_ls.lua` sets `DOTNET_ROOT` and `DOTNET_ROOT_ARM64` to the Homebrew path (`/opt/homebrew/opt/dotnet/libexec`) so `roslyn-language-server` can locate the runtime when installed via Homebrew.
@@ -58,7 +57,6 @@ export PATH="$HOME/.dotnet/tools:$PATH"
 
 - `eslint`
 - `vscode-eslint-language-server`
-- `hunkdiff` — alternative install for the `hunk` CLI
 
 ## Verification
 
@@ -97,4 +95,3 @@ return {
 - **Save Neovim messages for later**: run `:LogMessages` to append the current `:messages` history to `stdpath("state")/messages.log`. Each snapshot includes a timestamp and can include earlier messages again; LSP diagnostics and some plugin notifications use separate channels.
 - **Missing `tree-sitter-cli`**: `.http`/`.rest` files may fail to highlight until the `kulala_http` parser has been built once.
 - **Missing Copilot auth**: AI mappings load, but suggestions and chat will not work.
-- **Missing `hunk`**: `:HunkDiff`, `:HunkShow`, and `<leader>gh` will notify instead of opening the review UI.

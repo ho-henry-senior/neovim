@@ -20,7 +20,6 @@ confirm or `:quit` to discard them.
 - `<leader>e` — file explorer
 - `<leader>cf` — format buffer
 - `<leader>gg` — LazyGit
-- `<leader>gh` — Hunk review UI for the current repo diff
 - `<leader>aa` — explain buffer with Copilot Chat
 - `<leader>ac` — open Copilot CLI in a vertical split
 - `<leader>ap` — toggle Copilot panel (`R` refreshes suggestions inside the panel)
@@ -42,7 +41,7 @@ confirm or `:quit` to discard them.
 - `init.lua` — entrypoint; sets leader, loads config and plugins
 - `lua/config/` — options, keymaps, LSP wiring, sessions, and autocmds
 - `lua/plugins/` — plugin specs, one file per configured plugin
-- `lua/integrations/` — wrappers for external tools exposed through the editor workflow (for example Hunk and LazyGit)
+- `lua/integrations/` — wrappers for external tools exposed through the editor workflow (for example LazyGit)
 - `lua/lib/pack.lua` — small `vim.pack` helper for plugin specs, dependencies, lazy triggers, and global plugin keymaps
 - `after/ftplugin/` — filetype-local settings (wrap, spell, conceallevel) loaded after the main config and any plugin ftplugins, one file per filetype
 - `lsp/` — per-server LSP configs

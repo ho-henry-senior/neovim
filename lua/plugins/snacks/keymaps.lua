@@ -40,20 +40,6 @@ local keymaps = {
 		desc = "Buffers",
 	},
 	{
-		"<leader>gh",
-		function()
-			require("integrations.hunk").diff()
-		end,
-		desc = "Open Hunk review UI",
-	},
-	{
-		"<leader>gH",
-		function()
-			require("integrations.hunk").show()
-		end,
-		desc = "Open Hunk for HEAD",
-	},
-	{
 		"<leader>gl",
 		function(Snacks)
 			Snacks.picker.git_log()

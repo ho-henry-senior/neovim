@@ -146,8 +146,6 @@ With the WezTerm config in [tooling.md](tooling.md), use Right Alt for the `<M-]
 | Normal / Operator / Visual | `ih` | Select hunk |
 | Normal | `<leader>gf` | Current file history in log picker |
 | Normal | `<leader>gg` | Open LazyGit |
-| Normal | `<leader>gh` | Open Hunk review UI for current repo diff |
-| Normal | `<leader>gH` | Open Hunk review UI for `HEAD` |
 | Normal | `<leader>gl` | Git log picker |
 | Normal | `<leader>gL` | Git log for current line |
 | Normal | `<leader>gp` | Git diff picker |
