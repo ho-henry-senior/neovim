@@ -4,25 +4,6 @@ local augroup = require("lib.utils").augroup
 -- of explicit filetype adjustments. Avoid adding plugin-specific workflow here
 -- unless it genuinely needs event-driven behavior.
 
--- Auto-reload externally modified files (debounced checktime)
-local _checktime_timer = nil
-vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
-	group = augroup("checktime"),
-	callback = function()
-		if _checktime_timer then
-			_checktime_timer:stop()
-			_checktime_timer:close()
-			_checktime_timer = nil
-		end
-		_checktime_timer = vim.defer_fn(function()
-			_checktime_timer = nil
-			if vim.o.buftype ~= "nofile" then
-				vim.cmd("checktime")
-			end
-		end, 200) -- 200ms debounce
-	end,
-})
-
 -- Highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
 	group = augroup("highlight_yank"),
