@@ -4,6 +4,15 @@ local augroup = require("lib.utils").augroup
 -- of explicit filetype adjustments. Avoid adding plugin-specific workflow here
 -- unless it genuinely needs event-driven behavior.
 
+vim.api.nvim_create_autocmd({ "BufEnter", "FileType" }, {
+	group = augroup("completion_special_buffers"),
+	callback = function(event)
+		if vim.bo[event.buf].buftype ~= "" then
+			vim.bo[event.buf].autocomplete = false
+		end
+	end,
+})
+
 -- Highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
 	group = augroup("highlight_yank"),

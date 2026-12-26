@@ -28,6 +28,22 @@ Native commands worth knowing instead of mappings:
 | Visual | `P` | Paste over the selection without overwriting the unnamed register |
 | Normal | `:%y+` | Copy the entire file to the system clipboard |
 
+## Completion
+
+LSP and buffer suggestions appear while typing. The documentation popup opens
+for the selected item when available.
+
+| Insert-mode shortcut | Action |
+| --- | --- |
+| `<C-n>` / `<C-p>` | Select next / previous suggestion |
+| `<C-y>` | Accept the selected suggestion |
+| `<C-e>` | Dismiss suggestions |
+| `<C-x><C-o>` | Request LSP completion |
+| `<C-x><C-f>` | Complete a filename |
+| `<Tab>` / `<S-Tab>` | Jump forward / backward through active snippet placeholders |
+
+`<C-l>` still accepts an inline Copilot suggestion.
+
 ## Multi-cursor
 
 | Mode | Shortcut | Action |

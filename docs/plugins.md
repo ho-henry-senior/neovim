@@ -22,7 +22,7 @@ Current startup notes:
 
 ## Editing and Completion
 
-- **[blink.cmp](https://github.com/saghen/blink.cmp)** — completion engine and source integration.
+- **Native completion** — automatic LSP and buffer suggestions, with filename completion on demand. See [keymaps.md](keymaps.md#completion).
 - **[conform.nvim](https://github.com/stevearc/conform.nvim)** — formatting runner; picks formatters by filetype and handles format-on-save.
 - **[kulala.nvim](https://github.com/mistweaverco/kulala.nvim)** — REST client for `.http` and `.rest` files; runs requests and shows responses without leaving Neovim.
 - **[nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)** — Treesitter parsers for syntax highlighting, folding, and structured editing.

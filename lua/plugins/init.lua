@@ -4,7 +4,6 @@ local function add(module)
 	vim.list_extend(specs, require(module))
 end
 
-add("plugins.blink")
 add("plugins.conform")
 add("plugins.nvim-treesitter")
 add("plugins.nvim-treesitter-textobjects")

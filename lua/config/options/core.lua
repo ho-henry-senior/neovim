@@ -24,7 +24,9 @@ opt.hlsearch = false -- Don't highlight search results
 opt.cmdheight = 0 -- Command line height
 opt.pumheight = 10 -- Popup menu height
 opt.pumblend = 10 -- Popup menu transparency
-opt.completeopt = "menu,menuone,noselect" -- Use popup completion without auto-selecting a match.
+opt.autocomplete = true
+opt.complete = "o,.,w,b"
+opt.completeopt = "menu,menuone,noselect,popup,fuzzy"
 opt.wildmode = "longest:full,full"
 opt.wildignore:append({ "*.o", "*.obj", "*.pyc", "*.class", "*.jar" })
 
