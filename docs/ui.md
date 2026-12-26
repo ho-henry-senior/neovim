@@ -1,5 +1,10 @@
 # UI
 
+## Messages
+
+The experimental Neovim ui2 interface is enabled for messages and the command line.
+Press `g<` in Normal mode to open message history, and `q` to close it.
+
 ## Statusline
 
 A single global statusline at the bottom of the window. It shows:
