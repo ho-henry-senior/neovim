@@ -13,7 +13,7 @@ local keymaps = {
 		function(Snacks)
 			Snacks.picker.notifications()
 		end,
-		desc = "Notification history",
+		desc = "Notifications",
 	},
 	{
 		"<leader>e",
