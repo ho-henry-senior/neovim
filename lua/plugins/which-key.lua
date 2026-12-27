@@ -57,14 +57,6 @@ return {
 
 			wk.add({
 				{ "gx", desc = "Open with system app" },
-
-				{
-					"<leader>?",
-					function()
-						wk.show({ global = false })
-					end,
-					desc = "Buffer keymaps",
-				},
 			})
 		end,
 	},
