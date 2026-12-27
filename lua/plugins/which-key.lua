@@ -1,10 +1,32 @@
+local explorer_key = vim.fn.keytrans(vim.api.nvim_replace_termcodes("<leader>e", true, true, true))
+local finder_key = vim.fn.keytrans(vim.api.nvim_replace_termcodes("<leader><space>", true, true, true))
+local ai_key = vim.fn.keytrans(vim.api.nvim_replace_termcodes("<leader>a", true, true, true))
+
 return {
 	{
 		src = "https://github.com/folke/which-key.nvim",
 		name = "which-key.nvim",
 		opts = {
 			preset = "classic",
+			delay = 500,
 			icons = { mappings = false },
+			sort = {
+				"local",
+				"order",
+				"group",
+				function(item)
+					if item.node.keys == explorer_key then
+						return 0
+					elseif item.node.keys == finder_key then
+						return 1
+					elseif item.node.parent and item.node.parent.keys == ai_key and item.desc:match("^99 ") then
+						return 3
+					end
+					return 2
+				end,
+				"alphanum",
+				"mod",
+			},
 		},
 		config = function(spec, opts)
 			local wk = require("which-key")
@@ -16,12 +38,10 @@ return {
 				{ "<leader>q", group = "quickfix" },
 				{ "<leader>b", group = "buffers" },
 				{ "<leader>c", group = "code" },
-				{ "<leader>f", group = "files" },
-				{ "<leader>fc", group = "copy path" },
+				{ "<leader>f", group = "paths" },
+				{ "<leader>fc", group = "copy" },
 				{ "<leader>g", group = "git" },
-				{ "<leader>i", group = "inspect" },
 				{ "<leader>m", group = "markdown" },
-				{ "<leader>p", group = "plugins" },
 				{ "<leader>S", group = "session" },
 				{ "<leader>r", group = "rest" },
 				{ "<leader>s", group = "search" },
@@ -43,7 +63,7 @@ return {
 					function()
 						wk.show({ global = false })
 					end,
-					desc = "Show buffer keymaps",
+					desc = "Buffer keymaps",
 				},
 			})
 		end,

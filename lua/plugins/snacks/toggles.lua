@@ -30,13 +30,6 @@ function M.keys()
 			end,
 		},
 		{
-			lhs = "<leader>ub",
-			desc = "Dark background toggle",
-			callback = function()
-				require("snacks").toggle.option("background", { off = "light", on = "dark", name = "Dark Background" }):toggle()
-			end,
-		},
-		{
 			lhs = "<leader>ug",
 			desc = "Indent guides toggle",
 			callback = function()

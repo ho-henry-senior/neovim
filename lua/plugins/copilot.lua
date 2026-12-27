@@ -1,13 +1,3 @@
-local function toggle_copilot()
-	if require("copilot.client").is_disabled() then
-		vim.cmd("Copilot enable")
-		vim.notify("Copilot enabled", vim.log.levels.INFO)
-	else
-		vim.cmd("Copilot disable")
-		vim.notify("Copilot disabled", vim.log.levels.WARN)
-	end
-end
-
 return {
 	{
 		src = "https://github.com/zbirenbaum/copilot.lua",
@@ -37,33 +27,6 @@ return {
 		event = "InsertEnter",
 		cmd = {
 			"Copilot",
-		},
-		keys = {
-			{
-				lhs = "<leader>aA",
-				desc = "Copilot authenticate",
-				cmd = "Copilot auth",
-			},
-			{
-				lhs = "<leader>at",
-				desc = "Copilot toggle",
-				callback = toggle_copilot,
-			},
-			{
-				lhs = "<leader>aT",
-				desc = "Copilot buffer toggle",
-				cmd = "Copilot toggle",
-			},
-			{
-				lhs = "<leader>as",
-				desc = "Copilot status",
-				cmd = "Copilot status",
-			},
-			{
-				lhs = "<leader>ap",
-				desc = "Copilot panel toggle",
-				cmd = "Copilot panel toggle",
-			},
 		},
 		config = function(spec, opts)
 			require(spec.module).setup(opts)

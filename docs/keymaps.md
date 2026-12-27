@@ -7,7 +7,6 @@ Canonical shortcut reference. Workflow notes live in [workflows.md](workflows.md
 - WhichKey covers most leader mappings: pause after `<leader>`.
 - `<leader>?` shows buffer-local keymaps.
 - Plugin-managed buffers often expose their own help on `?`.
-- `<leader>ik` opens the keymap picker.
 
 ## Core
 
@@ -66,11 +65,10 @@ split. In Neovim 0.13, `Q` no longer replays the last recorded macro; use
 | `<leader>a` | AI |
 | `<leader>b` | Buffers |
 | `<leader>c` | Code |
-| `<leader>f` | Files |
+| `<leader>f` | Paths |
+| `<leader>fc` | Copy |
 | `<leader>g` | Git |
-| `<leader>i` | Inspect |
 | `<leader>m` | Markdown |
-| `<leader>p` | Plugins |
 | `<leader>q` | Quickfix |
 | `<leader>S` | Sessions |
 | `<leader>r` | REST |
@@ -81,12 +79,7 @@ split. In Neovim 0.13, `Q` no longer replays the last recorded macro; use
 
 | Mode | Shortcut | Action |
 | --- | --- | --- |
-| Normal | `<leader>aA` | Copilot auth |
-| Normal | `<leader>at` | Toggle Copilot globally |
-| Normal | `<leader>aT` | Toggle Copilot for current buffer |
-| Normal | `<leader>as` | Copilot status |
 | Normal | `<leader>ac` | Open Copilot CLI in a vertical split |
-| Normal | `<leader>ap` | Toggle Copilot panel |
 | Normal / Visual | `<leader>aa` | Explain buffer or selection with Copilot Chat |
 | Insert | `<C-l>` | Accept Copilot suggestion |
 | Insert | `<M-]>` / `<M-[>` | Next / previous Copilot suggestion |
@@ -95,17 +88,17 @@ split. In Neovim 0.13, `Q` no longer replays the last recorded macro; use
 
 With the WezTerm config in [tooling.md](tooling.md), use Right Alt for the `<M-]>` / `<M-[>` Copilot keys; Left Alt composes characters.
 
-## 99
+### 99
 
-99 uses the Copilot CLI with tool approvals enabled. It can edit files and run commands without asking. Submit a prompt with `:w`.
+99 runs through the Copilot CLI; submit a request from its buffer with `:w`.
 
 | Mode | Shortcut | Action |
 | --- | --- | --- |
-| Visual | `<leader>9v` | Edit selection |
-| Normal | `<leader>9s` | Search project |
-| Normal | `<leader>9c` | Implement change |
-| Normal | `<leader>9o` | Open previous request |
-| Normal | `<leader>9x` | Stop requests |
+| Visual | `<leader>av` | Edit selection |
+| Normal | `<leader>ag` | Search project |
+| Normal | `<leader>ai` | Implement change |
+| Normal | `<leader>ao` | Open previous request |
+| Normal | `<leader>ax` | Stop requests |
 
 ## Buffers
 
@@ -129,7 +122,7 @@ With the WezTerm config in [tooling.md](tooling.md), use Right Alt for the `<M-]
 
 | Shortcut | Action |
 | --- | --- |
-| `<leader><space>` | Smart file picker |
+| `<leader><space>` | File finder |
 | `<leader>e` | File explorer |
 | `<leader>fcf` | Copy full file path |
 | `<leader>fcn` | Copy file name |
@@ -148,26 +141,16 @@ With the WezTerm config in [tooling.md](tooling.md), use Right Alt for the `<M-]
 | Normal | `<leader>gg` | Open LazyGit |
 | Normal | `<leader>gl` | Git log picker |
 | Normal | `<leader>gL` | Git log for current line |
-| Normal | `<leader>gp` | Git diff picker |
 | Normal / Visual | `<leader>gr` | Open file or selection in remote |
 | Normal | `<leader>qg` | Git diff files to quickfix |
 | Normal | `<leader>qh` | Current buffer hunks to quickfix |
 | Normal | `<leader>qH` | All open buffer hunks to quickfix |
 
-## Inspect
-
-| Shortcut | Action |
-| --- | --- |
-| `<leader>ia` | Autocmds |
-| `<leader>ic` | Commands |
-| `<leader>ii` | Icons |
-| `<leader>ik` | Keymaps |
-
 ## Just
 
 | Shortcut | Action |
 | --- | --- |
-| `<leader>j` | Pick and run a recipe from the nearest justfile |
+| `<leader>j` | Just |
 
 ## Markdown
 
@@ -176,14 +159,7 @@ With the WezTerm config in [tooling.md](tooling.md), use Right Alt for the `<M-]
 | Normal | `<leader>mt` | Toggle inline Markdown rendering |
 | Normal | `<leader>mp` | Toggle browser Markdown preview |
 | Normal | `<leader>mm` | Preview current Mermaid file or code fence |
-| Visual | `<leader>mb` | Wrap selection in `**...**` |
-| Visual | `<leader>mi` | Wrap selection in `*...*` |
-| Visual | `<leader>mc` | Wrap selection in `` `...` `` |
-| Visual | `<leader>ml` | Turn selection into `[text]()` |
 | Normal | `gf` | Follow local inline Markdown link |
-| Normal | `<leader>m<` / `<leader>m>` | Increase / decrease heading level |
-| Normal | `<leader>mh` | Insert horizontal rule |
-| Normal | `<leader>mx` | Toggle checkbox on current line |
 
 ## REST
 
@@ -216,7 +192,6 @@ Start `nvim` in a project directory with no file arguments to restore the last s
 | `<leader>uv` | Diagnostic virtual text toggle |
 | `<leader>ua` | Tabline toggle |
 | `<leader>ut` | Treesitter toggle |
-| `<leader>ub` | Dark background toggle |
 | `<leader>ug` | Indent guides toggle |
 | `<leader>uC` | Pick colorscheme |
 | `<leader>uf` | Autoformat toggle |

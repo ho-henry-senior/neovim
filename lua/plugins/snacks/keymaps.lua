@@ -6,7 +6,7 @@ local keymaps = {
 		function(Snacks)
 			Snacks.picker.smart()
 		end,
-		desc = "Smart find files",
+		desc = "File finder",
 	},
 	{
 		"<leader>n",
@@ -54,13 +54,6 @@ local keymaps = {
 		desc = "Git log line",
 	},
 	{
-		"<leader>gp",
-		function(Snacks)
-			Snacks.picker.git_diff()
-		end,
-		desc = "Git diff picker (hunks)",
-	},
-	{
 		"<leader>gf",
 		function(Snacks)
 			Snacks.picker.git_log_file()
@@ -98,39 +91,11 @@ local keymaps = {
 		mode = { "n", "x" },
 	},
 	{
-		"<leader>ia",
-		function(Snacks)
-			Snacks.picker.autocmds()
-		end,
-		desc = "Autocmds",
-	},
-	{
 		"<leader>sb",
 		function(Snacks)
 			Snacks.picker.lines()
 		end,
 		desc = "Search buffer",
-	},
-	{
-		"<leader>ic",
-		function(Snacks)
-			Snacks.picker.commands()
-		end,
-		desc = "Commands",
-	},
-	{
-		"<leader>ii",
-		function(Snacks)
-			Snacks.picker.icons()
-		end,
-		desc = "Icons",
-	},
-	{
-		"<leader>ik",
-		function(Snacks)
-			Snacks.picker.keymaps()
-		end,
-		desc = "Keymaps",
 	},
 	{
 		"<leader>uC",

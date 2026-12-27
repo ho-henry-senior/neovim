@@ -40,35 +40,35 @@ return {
 		keys = {
 			{
 				mode = "v",
-				lhs = "<leader>9v",
+				lhs = "<leader>av",
 				desc = "99 edit selection",
 				callback = function()
 					require("99").visual()
 				end,
 			},
 			{
-				lhs = "<leader>9s",
+				lhs = "<leader>ag",
 				desc = "99 search project",
 				callback = function()
 					require("99").search()
 				end,
 			},
 			{
-				lhs = "<leader>9c",
+				lhs = "<leader>ai",
 				desc = "99 implement change",
 				callback = function()
 					require("99").vibe()
 				end,
 			},
 			{
-				lhs = "<leader>9o",
+				lhs = "<leader>ao",
 				desc = "99 open previous request",
 				callback = function()
 					require("99").open()
 				end,
 			},
 			{
-				lhs = "<leader>9x",
+				lhs = "<leader>ax",
 				desc = "99 stop requests",
 				callback = function()
 					require("99").stop_all_requests()

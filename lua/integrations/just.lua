@@ -333,7 +333,7 @@ function M.setup()
 		desc = "Pick or run a just recipe",
 	})
 
-	vim.keymap.set("n", "<leader>j", M.pick, { desc = "Run just recipe" })
+	vim.keymap.set("n", "<leader>j", M.pick, { desc = "Just" })
 end
 
 return M
