@@ -40,7 +40,7 @@ M.options = {
 	dashboard = { enabled = false },
 	dim = { enabled = false }, -- Keep inactive windows unstyled unless explicitly needed.
 	explorer = { enabled = true, replace_netrw = true }, -- Provides a built-in file explorer with features like file operations, git integration, diagnostics, and customizable views.
-	indent = { enabled = true }, -- Provides enhanced indentation guides with support for different styles (e.g., lines, dots, trees) and customizable colors and behavior.
+	indent = { enabled = false }, -- Provides enhanced indentation guides with support for different styles (e.g., lines, dots, trees) and customizable colors and behavior.
 	input = { enabled = true }, -- Provides a consistent and extensible interface for handling user input across various Snacks features, with support for customizable keybindings, input validation, and integration with the rest of the Snacks ecosystem.
 	image = {
 		math = { enabled = false },
