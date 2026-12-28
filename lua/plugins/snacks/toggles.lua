@@ -10,19 +10,6 @@ function M.keys()
 			end,
 		},
 		{
-			lhs = "<leader>ua",
-			desc = "Tabline toggle",
-			callback = function()
-				require("snacks").toggle
-					.option("showtabline", {
-						off = 0,
-						on = vim.o.showtabline > 0 and vim.o.showtabline or 2,
-						name = "Tabline",
-					})
-					:toggle()
-			end,
-		},
-		{
 			lhs = "<leader>ut",
 			desc = "Treesitter toggle",
 			callback = function()
