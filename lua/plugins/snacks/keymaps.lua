@@ -98,7 +98,7 @@ local keymaps = {
 		desc = "Search buffer",
 	},
 	{
-		"<leader>uC",
+		"<leader>uc",
 		function(Snacks)
 			Snacks.picker.colorschemes()
 		end,
