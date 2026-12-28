@@ -22,7 +22,6 @@ confirm or `:quit` to discard them.
 - `<leader>gg` — LazyGit
 - `<leader>aa` — explain buffer with Copilot Chat
 - `<leader>ac` — open Copilot CLI in a vertical split
-- `<leader>ap` — toggle Copilot panel (`R` refreshes suggestions inside the panel)
 - Start `nvim` in a project directory with no file arguments to restore the session for that directory.
 
 ## Going Deeper
