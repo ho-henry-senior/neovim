@@ -71,7 +71,7 @@ vim.opt.guicursor = table.concat({ -- Blinking cursor definitions for different 
 -- Visual settings
 opt.termguicolors = true -- Enable 24-bit colors
 vim.cmd.colorscheme("catppuccin")
-opt.signcolumn = "yes" -- Always show sign column
+opt.signcolumn = "auto:1-2" -- Always show a sign column; expand for overlapping signs
 opt.showmatch = true -- Highlight matching brackets
 opt.matchtime = 2 -- How long to show matching bracket
 opt.showmode = false -- Don't show mode in command line

@@ -165,6 +165,9 @@ lazy-check:
 	assert_output "gitsigns setup is active on empty startup" "true" \
 		-c "lua vim.print(require('gitsigns.config').config.current_line_blame)" \
 		-c "quitall!"
+	assert_output "marks are shown and navigable" "MARKS_OK" \
+		-c "lua local b = vim.api.nvim_get_current_buf(); vim.api.nvim_buf_set_lines(b, 0, -1, false, {'one', 'two'}); vim.cmd('normal! ma'); assert(vim.wo.signcolumn == 'auto:1-2'); assert(vim.fn.maparg('m]', 'n') ~= '' and vim.fn.maparg('m[', 'n') ~= ''); assert(vim.wait(1000, function() return #vim.fn.sign_getplaced(b, {group = 'MarkSigns'})[1].signs == 1 end)); print('MARKS_OK')" \
+		-c "quitall!"
 	assert_output "parser updates run only for nvim-treesitter updates" "TREESITTER_PACK_UPDATE_OK" \
 		-c "lua local count = 0; vim.api.nvim_create_user_command('TSUpdate', function() count = count + 1 end, {force = true}); local function emit(kind, name) vim.api.nvim_exec_autocmds('PackChanged', {data = {kind = kind, spec = {name = name}}}) end; emit('update', 'snacks.nvim'); emit('install', 'nvim-treesitter'); assert(count == 0); emit('update', 'nvim-treesitter'); assert(count == 1); print('TREESITTER_PACK_UPDATE_OK')" \
 		-c "quitall!"
