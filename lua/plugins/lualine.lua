@@ -12,6 +12,11 @@ return {
 			local augroup = require("lib.utils").augroup
 			local lualine = require("lualine")
 
+			local function macro_recording()
+				local register = vim.fn.reg_recording()
+				return register ~= "" and "REC @" .. register or ""
+			end
+
 			local lsp = {
 				"lsp_status",
 				icon = "", -- f013
@@ -224,6 +229,7 @@ return {
 					lualine_b = { repository, "branch", "diff", "diagnostics" },
 					lualine_c = { "filename" },
 					lualine_x = {
+						macro_recording,
 						"encoding",
 						"fileformat",
 						"filetype",
@@ -274,6 +280,15 @@ return {
 					lualine_z = {},
 				},
 				extensions = {},
+			})
+
+			vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, {
+				group = augroup("lualine_macro_recording"),
+				callback = function()
+					vim.schedule(function()
+						lualine.refresh()
+					end)
+				end,
 			})
 
 			apply_winbar_highlights()
